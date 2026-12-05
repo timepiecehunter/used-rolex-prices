@@ -1,0 +1,13 @@
+source_set,model,listings,sources,sold_within_7_days,sold_within_7_days_percent,sold_within_14_days,sold_within_14_days_percent,first_seen_from,first_seen_by,snapshot_date
+wider,All models,651,21,120,18.4,181,27.8,2026-10-16,2026-10-27 09:13,2026-11-10
+wider,Datejust,169,16,30,17.8,46,27.2,2026-10-16,2026-10-27 09:13,2026-11-10
+wider,Submariner,80,15,18,22.5,26,32.5,2026-10-16,2026-10-27 09:13,2026-11-10
+wider,Cosmograph Daytona,69,14,11,15.9,15,21.7,2026-10-16,2026-10-27 09:13,2026-11-10
+wider,Oyster Perpetual,66,11,15,22.7,19,28.8,2026-10-16,2026-10-27 09:13,2026-11-10
+wider,GMT-Master II,58,13,12,20.7,23,39.7,2026-10-16,2026-10-27 09:13,2026-11-10
+stricter,All models,502,14,108,21.5,169,33.7,2026-10-16,2026-10-27 09:13,2026-11-10
+stricter,Datejust,153,12,28,18.3,44,28.8,2026-10-16,2026-10-27 09:13,2026-11-10
+stricter,Submariner,54,11,14,25.9,22,40.7,2026-10-16,2026-10-27 09:13,2026-11-10
+stricter,Cosmograph Daytona,44,9,11,25,15,34.1,2026-10-16,2026-10-27 09:13,2026-11-10
+stricter,Oyster Perpetual,52,8,13,25,17,32.7,2026-10-16,2026-10-27 09:13,2026-11-10
+stricter,GMT-Master II,48,9,11,22.9,22,45.8,2026-10-16,2026-10-27 09:13,2026-11-10
