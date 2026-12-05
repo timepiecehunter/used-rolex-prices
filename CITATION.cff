@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+type: dataset
+title: "Used Rolex Asking Prices by Country"
+authors:
+  - name: "Timepiece Hunter"
+    website: "https://timepiecehunter.com"
+abstract: >-
+  Median asking prices of pre-owned Rolex watches by reference and country,
+  compared like for like against each reference's worldwide median, plus how
+  long the watches for sale had been listed and how many new listings dealers
+  marked sold within two weeks. Monthly snapshots from the dealer listings
+  tracked by Timepiece Hunter (timepiecehunter.com). Aggregates only: no
+  individual listings, dealer names or links.
+license: CC-BY-4.0
+url: "https://timepiecehunter.com/research/where-used-rolex-is-cheapest"
+repository-code: "https://github.com/timepiecehunter/used-rolex-prices"
+keywords:
+  - rolex
+  - watches
+  - pre-owned
+  - prices
+  - luxury goods
+  - open data
+version: "2026-11"
+date-released: "2026-12-06"
