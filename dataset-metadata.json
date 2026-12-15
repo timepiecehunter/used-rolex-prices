@@ -1,10 +1,10 @@
 {
   "title": "Used Rolex Asking Prices by Country",
   "subtitle": "Like-for-like median asking prices of pre-owned Rolex by country",
-  "id": "USERNAME/used-rolex-prices-by-country",
+  "id": "timepiecehunter/used-rolex-asking-prices-by-country",
   "licenses": [{ "name": "CC-BY-4.0" }],
   "keywords": ["rolex", "watches", "prices", "pre-owned", "luxury"],
-  "description": "Median asking prices for pre-owned Rolex watches by reference and country. Each country's price for a reference is compared with that reference's worldwide median. The figures come from the listings of watch dealers tracked by Timepiece Hunter (timepiecehunter.com). Two further files show how long the watches for sale had been listed and how many newly listed watches dealers marked sold within 7 and 14 days. Monthly snapshots, one folder per edition. Aggregates only: no individual listings, dealer names or links. These are asking prices, not sale prices, in US dollars at the exchange rates of the snapshot day. Methodology and caveats: see README.md. Cite as: Timepiece Hunter (timepiecehunter.com), \"Where used Rolex is cheapest: asking prices by country\", https://timepiecehunter.com/research/where-used-rolex-is-cheapest",
+  "description": "Median asking prices for pre-owned Rolex watches by reference and country. Each country's price for a reference is compared with that reference's worldwide median. The figures come from the listings of watch dealers tracked by Timepiece Hunter (timepiecehunter.com). Two further files show how long the watches for sale had been listed and how many newly listed watches dealers marked sold within 7 and 14 days. Monthly snapshots, one folder per edition. Aggregates only: no individual listings, dealer names or links. These are asking prices, not sale prices, in US dollars at the latest exchange rates available on the snapshot day. Methodology and caveats: see README.md. Cite as: Timepiece Hunter (timepiecehunter.com), \"Where used Rolex is cheapest: asking prices by country\", https://timepiecehunter.com/research/where-used-rolex-is-cheapest",
   "resources": [
     {
       "path": "2026-11/country_summary.csv",
@@ -69,6 +69,85 @@
     {
       "path": "2026-11/sell_through_new_listings.csv",
       "description": "One row per source set and model family (plus all models): newly listed watches followed for 14 days and how many the dealer marked sold within 7 and 14 days (edition 2026-11).",
+      "schema": {
+        "fields": [
+          { "name": "source_set", "type": "string", "description": "'wider' or 'stricter'; the stricter set is part of the wider one (rules in README.md)" },
+          { "name": "model", "type": "string", "description": "Rolex model family, or 'All models'; models with at least 50 new listings in the wider set" },
+          { "name": "listings", "type": "integer", "description": "New listings followed for at least 14 days" },
+          { "name": "sources", "type": "integer", "description": "Dealers behind them" },
+          { "name": "sold_within_7_days", "type": "integer", "description": "Listings the dealer marked sold within 7 days of listing" },
+          { "name": "sold_within_7_days_percent", "type": "decimal", "description": "Share marked sold within 7 days, percent" },
+          { "name": "sold_within_14_days", "type": "integer", "description": "Listings the dealer marked sold within 14 days of listing" },
+          { "name": "sold_within_14_days_percent", "type": "decimal", "description": "Share marked sold within 14 days, percent" },
+          { "name": "first_seen_from", "type": "date", "description": "Start of the window in which the listings were first seen (UTC)" },
+          { "name": "first_seen_by", "type": "datetime", "description": "End of that window, 14 days before the snapshot (UTC)" },
+          { "name": "snapshot_date", "type": "datetime", "description": "Day the data was taken (UTC)" }
+        ]
+      }
+    },
+    {
+      "path": "2026-12/country_summary.csv",
+      "description": "One row per country: like-for-like gap to the worldwide median, its 95% range and the counts behind it (edition 2026-12).",
+      "schema": {
+        "fields": [
+          { "name": "country_code", "type": "string", "description": "ISO 3166-1 alpha-2 code of the seller's country" },
+          { "name": "country", "type": "string", "description": "Country name" },
+          { "name": "ranked", "type": "boolean", "description": "True when at least 10 references were compared; otherwise the gap columns are empty" },
+          { "name": "gap_percent", "type": "decimal", "description": "Median over compared references of (country median / worldwide median - 1), percent; negative is cheaper" },
+          { "name": "range_low_percent", "type": "decimal", "description": "Low end of the 95% bootstrap range of the gap" },
+          { "name": "range_high_percent", "type": "decimal", "description": "High end of the 95% bootstrap range of the gap" },
+          { "name": "references", "type": "integer", "description": "References compared in the country" },
+          { "name": "listings_compared", "type": "integer", "description": "Listings behind the compared references" },
+          { "name": "sources_compared", "type": "integer", "description": "Sources behind the compared listings" },
+          { "name": "listings_analysed", "type": "integer", "description": "All priced listings with a known reference in the country" },
+          { "name": "sources_analysed", "type": "integer", "description": "Sources behind the analysed listings" },
+          { "name": "largest_source_share", "type": "decimal", "description": "Share of compared listings held by the largest source (0-1)" },
+          { "name": "concentrated", "type": "boolean", "description": "True when the largest source holds at least 70% of compared listings" },
+          { "name": "marketplace_sellers", "type": "boolean", "description": "True when some listings come from a marketplace counted as one source" },
+          { "name": "snapshot_date", "type": "datetime", "description": "Day the data was taken (UTC)" }
+        ]
+      }
+    },
+    {
+      "path": "2026-12/reference_country_prices.csv",
+      "description": "One row per reference in a country used in the comparison (edition 2026-12).",
+      "schema": {
+        "fields": [
+          { "name": "reference", "type": "string", "description": "Rolex reference number" },
+          { "name": "model", "type": "string", "description": "Model family most listings of the reference are filed under" },
+          { "name": "country_code", "type": "string", "description": "ISO 3166-1 alpha-2 code of the seller's country" },
+          { "name": "country", "type": "string", "description": "Country name" },
+          { "name": "listings", "type": "integer", "description": "Listings of the reference in the country" },
+          { "name": "sources", "type": "integer", "description": "Sources behind those listings" },
+          { "name": "median_asking_usd", "type": "decimal", "description": "Median asking price in the country, US dollars" },
+          { "name": "worldwide_median_usd", "type": "decimal", "description": "Median asking price of every listing of the reference, US dollars" },
+          { "name": "gap_percent", "type": "decimal", "description": "median_asking_usd / worldwide_median_usd - 1, percent" },
+          { "name": "snapshot_date", "type": "datetime", "description": "Day the data was taken (UTC)" }
+        ]
+      }
+    },
+    {
+      "path": "2026-12/stock_age_by_model.csv",
+      "description": "One row per model family (plus all models): how long the dealer-dated watches for sale on the snapshot day had been listed (edition 2026-12).",
+      "schema": {
+        "fields": [
+          { "name": "model", "type": "string", "description": "Rolex model family, or 'All models'; models with at least 100 listings" },
+          { "name": "listings", "type": "integer", "description": "Listings measured" },
+          { "name": "sources", "type": "integer", "description": "Dealers behind them" },
+          { "name": "median_days_on_sale", "type": "integer", "description": "Median days from the dealer's listing date to the snapshot" },
+          { "name": "p25_days", "type": "integer", "description": "25th percentile of days on sale" },
+          { "name": "p75_days", "type": "integer", "description": "75th percentile of days on sale" },
+          { "name": "over_365_days", "type": "integer", "description": "Listings on sale for more than a year" },
+          { "name": "over_365_days_percent", "type": "decimal", "description": "Share of listings on sale for more than a year, percent" },
+          { "name": "under_30_days", "type": "integer", "description": "Listings on sale for less than 30 days" },
+          { "name": "under_30_days_percent", "type": "decimal", "description": "Share of listings on sale for less than 30 days, percent" },
+          { "name": "snapshot_date", "type": "datetime", "description": "Day the data was taken (UTC)" }
+        ]
+      }
+    },
+    {
+      "path": "2026-12/sell_through_new_listings.csv",
+      "description": "One row per source set and model family (plus all models): newly listed watches followed for 14 days and how many the dealer marked sold within 7 and 14 days (edition 2026-12).",
       "schema": {
         "fields": [
           { "name": "source_set", "type": "string", "description": "'wider' or 'stricter'; the stricter set is part of the wider one (rules in README.md)" },

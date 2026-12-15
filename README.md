@@ -11,7 +11,7 @@ tags:
 - pre-owned
 - tabular
 size_categories:
-- n<1K
+- 1K<n<10K
 configs:
 - config_name: country_summary
   data_files:
@@ -90,7 +90,7 @@ One folder per edition (`YYYY-MM`), each with:
   was checked within the previous 10 days, has an asking price, a reference number and a model, and passed
   quality checks. Duplicates are counted once. A marketplace copy of a dealer's listing is not counted again.
   Prices far below a reference's median (parts, deposits, misread prices) are left out.
-- **Currency.** Prices are converted to US dollars at the exchange rates of the snapshot day, and re-converted
+- **Currency.** Prices are converted to US dollars at the latest exchange rates available on the snapshot day, and re-converted
   whenever they drift more than 1% from those rates.
 - **Country.** The country of the dealer. For the one marketplace in the data, a pan-European marketplace whose
   listings show the seller's country, it is that country. Its listings whose seller country cannot be read stay in
@@ -113,7 +113,7 @@ The rules were fixed before the figures were computed and are the same in every 
 ## Caveats
 
 - These are **asking prices, not sale prices**. Dealers may sell below them.
-- Amounts depend on the **exchange rates of the snapshot day**. A currency move shifts a country's figures by
+- Amounts depend on the **exchange rates available on the snapshot day**. A currency move shifts a country's figures by
   the same amount.
 - **Tax treatment differs.** Japanese prices mostly include the 10% consumption tax (most listings say so).
   US prices exclude sales tax, which is added at checkout. Elsewhere, whether VAT or GST is included is not
@@ -188,8 +188,8 @@ Of the watches newly listed while we were watching, how many the dealer marked s
 
 ### Caveats
 
-- **Short tracking.** Most sources have been tracked since 2026-10-16, so no newly listed watch has been watched
-  for 30 days yet. A "median days to sell" is not given: only the fastest sellers have sold so far.
+- **Short tracking.** Most sources have been tracked since 2026-10-16, so many listings are still on sale.
+  A median based only on completed sales would favour faster sellers.
 - **About half of sources never mark a sale.** Their sales show only as listings disappearing, which also happens
   when a listing is edited, moved or misread, so they cannot be measured and are left out.
 - **"Sold" means the dealer marked it sold**, not a confirmed sale. It can include reservations or watches pulled
@@ -202,7 +202,7 @@ Of the watches newly listed while we were watching, how many the dealer marked s
 ## How to cite
 
 > Timepiece Hunter (timepiecehunter.com), "Where used Rolex is cheapest: asking prices by country", edition
-> 2026-11. https://timepiecehunter.com/research/where-used-rolex-is-cheapest
+> 2026-12. https://timepiecehunter.com/research/where-used-rolex-is-cheapest
 
 ## Licence
 
@@ -213,7 +213,9 @@ You may share and adapt the data for any purpose, including commercially, if you
 ## Updates
 
 A new snapshot each month, in its own `YYYY-MM` folder. Earlier editions are not changed.
+The December snapshot uses the exchange rates available on 12 December 2026.
 
 | Edition | Snapshot | Listings analysed | References compared | Cells | Stock-age listings | New listings followed (wider / stricter) |
 |---|---|---|---|---|---|---|
+| 2026-12 | 2026-12-13 | 20,787 | 159 | 894 | 7,163 | 3,698 / 2,806 |
 | 2026-11 | 2026-11-10 | 18,794 | 150 | 818 | 7,049 | 651 / 502 |
